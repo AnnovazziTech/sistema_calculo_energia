@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Energia - CPFL Paulista</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">⚡</span>
+                <div class="logo-text">
+                    <h1>Calculadora de Energia</h1>
+                    <span class="subtitle">CPFL Paulista - São José do Rio Preto/SP</span>
+                </div>
+            </div>
+            <div class="badge">
+                <span>Atualizado Jan/2026</span>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Formulário de Entrada -->
+            <section class="card form-section">
+                <h2 class="card-title">
+                    <span class="icon">📊</span>
+                    Dados de Consumo
+                </h2>
+
+                <div class="form-group">
+                    <label for="consumo">Consumo do seu salão (kWh)</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="consumo" placeholder="Ex: 150" step="0.01" min="0">
+                        <span class="input-suffix">kWh</span>
+                    </div>
+                    <small class="help-text">Digite o valor em kWh registrado no seu medidor</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="tarifa">Tipo de Tarifa</label>
+                    <select id="tarifa">
+                        <option value="B1_RESIDENCIAL">B1 - Residencial</option>
+                        <option value="B3_COMERCIAL">B3 - Comercial/Serviços</option>
+                        <option value="B3_INDUSTRIAL">B3 - Industrial</option>
+                        <option value="B2_RURAL">B2 - Rural</option>
+                        <option value="B1_BAIXA_RENDA_1">B1 - Baixa Renda (até 30 kWh)</option>
+                        <option value="B1_BAIXA_RENDA_2">B1 - Baixa Renda (31-100 kWh)</option>
+                        <option value="B1_BAIXA_RENDA_3">B1 - Baixa Renda (101-220 kWh)</option>
+                        <option value="B1_BAIXA_RENDA_4">B1 - Baixa Renda (acima 220 kWh)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="bandeira">Bandeira Tarifária do Mês</label>
+                    <select id="bandeira">
+                        <option value="VERDE">🟢 Bandeira Verde - Sem acréscimo</option>
+                        <option value="AMARELA">🟡 Bandeira Amarela - Acréscimo moderado</option>
+                        <option value="VERMELHA_1">🔴 Bandeira Vermelha Patamar 1</option>
+                        <option value="VERMELHA_2">🔴 Bandeira Vermelha Patamar 2</option>
+                    </select>
+                    <small class="help-text">Verifique a bandeira vigente na sua conta ou no site da ANEEL</small>
+                </div>
+            </section>
+
+            <!-- Configurações Avançadas -->
+            <section class="card config-section">
+                <div class="accordion">
+                    <button class="accordion-header" id="accordionBtn">
+                        <h2 class="card-title">
+                            <span class="icon">⚙️</span>
+                            Configurações Avançadas
+                        </h2>
+                        <span class="accordion-icon">▼</span>
+                    </button>
+                    <div class="accordion-content" id="accordionContent">
+                        <p class="config-info">Ajuste os valores conforme aparecem na sua conta de energia para maior precisão.</p>
+
+                        <div class="config-grid">
+                            <div class="form-group">
+                                <label for="pis">PIS (%)</label>
+                                <input type="number" id="pis" value="1.14" step="0.01" min="0" max="10">
+                            </div>
+                            <div class="form-group">
+                                <label for="cofins">COFINS (%)</label>
+                                <input type="number" id="cofins" value="5.23" step="0.01" min="0" max="20">
+                            </div>
+                            <div class="form-group">
+                                <label for="icms">ICMS (%)</label>
+                                <input type="number" id="icms" value="18.00" step="0.01" min="0" max="30">
+                            </div>
+                            <div class="form-group">
+                                <label for="cip">CIP/COSIP (R$)</label>
+                                <input type="number" id="cip" value="23.72" step="0.01" min="0">
+                            </div>
+                        </div>
+
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="incluirCip">
+                            <label for="incluirCip">Incluir CIP proporcional no cálculo (para rateio)</label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Botões de Ação -->
+            <div class="action-buttons">
+                <button class="btn btn-primary" id="calcularBtn">
+                    <span class="btn-icon">🔢</span>
+                    Calcular Valor
+                </button>
+                <button class="btn btn-secondary" id="limparBtn">
+                    <span class="btn-icon">🗑️</span>
+                    Limpar
+                </button>
+            </div>
+
+            <!-- Resultados -->
+            <section class="card results-section" id="resultados" style="display: none;">
+                <h2 class="card-title">
+                    <span class="icon">📋</span>
+                    Detalhamento do Cálculo
+                </h2>
+
+                <!-- Resumo Principal -->
+                <div class="result-highlight">
+                    <div class="result-main">
+                        <span class="result-label">Valor Total do seu Salão</span>
+                        <span class="result-value" id="valorTotal">R$ 0,00</span>
+                    </div>
+                    <div class="result-secondary">
+                        <div class="result-item">
+                            <span>Consumo</span>
+                            <span id="consumoDisplay">0 kWh</span>
+                        </div>
+                        <div class="result-item">
+                            <span>Tarifa Efetiva</span>
+                            <span id="tarifaEfetiva">R$ 0,00/kWh</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Detalhamento -->
+                <div class="details-grid">
+                    <!-- Energia Base -->
+                    <div class="detail-card">
+                        <h3>Energia Consumida</h3>
+                        <div class="detail-row">
+                            <span>TUSD (Distribuição)</span>
+                            <span id="valorTusd">R$ 0,00</span>
+                        </div>
+                        <div class="detail-row">
+                            <span>TE (Energia)</span>
+                            <span id="valorTe">R$ 0,00</span>
+                        </div>
+                        <div class="detail-row total">
+                            <span>Subtotal Energia</span>
+                            <span id="subtotalEnergia">R$ 0,00</span>
+                        </div>
+                    </div>
+
+                    <!-- Bandeira -->
+                    <div class="detail-card">
+                        <h3>Bandeira Tarifária</h3>
+                        <div class="detail-row">
+                            <span id="bandeiraTexto">Bandeira Verde</span>
+                            <span id="valorBandeira">R$ 0,00</span>
+                        </div>
+                    </div>
+
+                    <!-- Tributos -->
+                    <div class="detail-card">
+                        <h3>Tributos</h3>
+                        <div class="detail-row">
+                            <span>PIS</span>
+                            <span id="valorPis">R$ 0,00</span>
+                        </div>
+                        <div class="detail-row">
+                            <span>COFINS</span>
+                            <span id="valorCofins">R$ 0,00</span>
+                        </div>
+                        <div class="detail-row">
+                            <span>ICMS</span>
+                            <span id="valorIcms">R$ 0,00</span>
+                        </div>
+                        <div class="detail-row total">
+                            <span>Total Tributos</span>
+                            <span id="totalTributos">R$ 0,00</span>
+                        </div>
+                    </div>
+
+                    <!-- CIP -->
+                    <div class="detail-card" id="cipCard" style="display: none;">
+                        <h3>Iluminação Pública</h3>
+                        <div class="detail-row">
+                            <span>CIP/COSIP</span>
+                            <span id="valorCipDisplay">R$ 0,00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fórmula -->
+                <div class="formula-section">
+                    <h3>Como foi calculado:</h3>
+                    <div class="formula-box" id="formulaBox">
+                        <!-- Preenchido via JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Botão Imprimir -->
+                <div class="print-section">
+                    <button class="btn btn-outline" id="imprimirBtn">
+                        <span class="btn-icon">🖨️</span>
+                        Imprimir Relatório
+                    </button>
+                </div>
+            </section>
+
+            <!-- Informações -->
+            <section class="card info-section">
+                <h2 class="card-title">
+                    <span class="icon">ℹ️</span>
+                    Informações Importantes
+                </h2>
+                <ul class="info-list">
+                    <li><strong>Tarifas atualizadas:</strong> Valores baseados na Resolução Homologatória ANEEL 3.452/2025, vigente de 30/04/2025 até abril/2026.</li>
+                    <li><strong>PIS e COFINS:</strong> As alíquotas podem variar mensalmente. Confira os valores exatos na sua conta de energia.</li>
+                    <li><strong>CIP/COSIP:</strong> Contribuição de Iluminação Pública de São José do Rio Preto. Verifique o valor atualizado na sua conta (era R$ 23,72 em 2025).</li>
+                    <li><strong>Rateio:</strong> Para dividir proporcionalmente entre os imóveis, considere também o consumo total da conta original.</li>
+                </ul>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Sistema de Cálculo de Energia - CPFL Paulista</p>
+            <p class="footer-small">Os valores são estimativas baseadas nas tarifas vigentes. Para valores exatos, consulte sua conta de energia.</p>
+        </footer>
+    </div>
+
+    <script src="js/calculadora.js"></script>
+</body>
+</html>

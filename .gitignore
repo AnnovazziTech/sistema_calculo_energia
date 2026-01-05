@@ -1,0 +1,19 @@
+# Arquivos de configuração do Claude
+.claude/
+
+# Arquivos pessoais/sensíveis
+*.pdf
+conta-*.pdf
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Editor
+*.swp
+*.swo
+*~
+
+# Arquivos temporários
+*.tmp
+*.temp
